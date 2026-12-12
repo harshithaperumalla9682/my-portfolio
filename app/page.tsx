@@ -1,96 +1,189 @@
+const links = {
+  email: "https://mail.google.com/mail/?view=cm&fs=1&to=harshithaperumalla9682@gmail.com",
+  github: "https://github.com/harshithaperumalla9682",
+  linkedin: "https://www.linkedin.com/in/harshitha-perumalla-313696376",
+  resume: "/Harshitha_Resume.pdf",
+};
+
+const skills = [
+  { title: "Languages & Core", items: ["Python", "Java", "SQL", "DSA", "OOP"] },
+  { title: "Web Development", items: ["HTML5", "CSS3", "React.js", "Vite", "Node.js", "Express.js"] },
+  { title: "Data, ML & Tools", items: ["MongoDB", "MySQL", "Supervised Learning", "Unsupervised Learning", "VS Code", "Android Studio"] },
+];
+
+const projects = [
+  {
+    tag: "Full-stack",
+    title: "Food Recipe Management System",
+    bullets: [
+      "Built a full-stack recipe app with React.js, Node.js, Express.js and MongoDB.",
+      "Added JWT authentication and bcrypt password hashing for secure login and authorization.",
+      "Created RESTful APIs for recipe CRUD operations, with Multer handling image uploads.",
+      "Designed a responsive interface for desktop and mobile.",
+    ],
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Multer"],
+    github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+  },
+  {
+    tag: "Frontend",
+    title: "YouTube Clone",
+    bullets: [
+      "Built a YouTube-inspired video streaming app with React.js and Vite.",
+      "Implemented video search, category filtering and dynamic rendering using REST APIs.",
+      "Made reusable React components for easier maintenance and scaling.",
+      "Responsive on desktop, tablet and mobile, with fast builds and HMR from Vite.",
+    ],
+    tech: ["React.js", "Vite", "REST APIs", "CSS3"],
+    github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+  },
+];
+
+const certs = [
+  ["Simplilearn", "Image Recognition using Machine Learning"],
+  ["IBM", "Machine Learning Using Python"],
+  ["Forage", "GenAI Powered Data Analytics Job Simulation"],
+  ["NPTEL", "Leadership and Team Effectiveness"],
+  ["NPTEL", "E-Business"],
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white">
-
-      {/* Navbar */}
-      <nav className="flex justify-between items-center px-10 py-6">
-        <h1 className="text-2xl font-bold text-green-400">
-          Harshitha.
-        </h1>
-
-        <div className="flex gap-6">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+    <>
+      <header>
+        <div className="wrap nav">
+          <a className="logo" href="#home"><span>H</span>arshitha<span>.</span></a>
+          <div className="links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a className="btn ghost" href="#contact">Let’s Connect</a>
         </div>
-      </nav>
+      </header>
 
-      {/* Home */}
-      <section id="home" className="text-center py-32 px-5">
-        <p className="text-green-400 mb-5">
-          Welcome to my portfolio
-        </p>
+      <main>
+        <section id="home" className="hero-section">
+          <div className="wrap">
+            <div className="hero">
+              <div>
+                <p className="label">— Aspiring Software Development Engineer</p>
+                <h1>Hi, I’m<br /><span className="accent">Harshitha.</span></h1>
+                <p className="lead">
+                  I build full-stack web apps with React, Node.js and MongoDB, and I’m exploring
+                  machine learning with Python. I’m looking for an SDE role where I can ship real features.
+                </p>
+                <div className="btns">
+                  <a className="btn solid" href="#projects">Explore My Projects ↓</a>
+                  <a className="btn ghost" href={links.resume} download>↓ Download Resume</a>
+                  <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+            </div>
+            <div className="chips">
+              <span>Machine Learning</span><span>Python</span><span>OOPS</span>
+            </div>
+          </div>
+        </section>
 
-        <h2 className="text-5xl font-bold">
-          Hi, I'm Harshitha
-        </h2>
+        <section id="about">
+          <div className="wrap about">
+            <div><p className="label">01 / About</p><h2>A little about me.</h2></div>
+            <div>
+              <p>
+                I’m a B.Tech student in Artificial Intelligence and Machine Learning at Vignan’s
+                Foundation for Science, Technology & Research, Guntur.
+              </p>
+              <p className="muted">
+                I’ve built full-stack apps with secure authentication, REST APIs and responsive
+                interfaces, and I have a solid base in Data Structures & Algorithms, OOP and SQL. I’m
+                seeking an SDE role where I can contribute to real-world projects and keep growing as an engineer.
+              </p>
+              <div className="grid2">
+                <div className="card">
+                  <small>Education</small>
+                  <h3>B.Tech, AI & ML</h3>
+                  <small>Jul 2023 – Aug 2027 (Expected)</small>
+                  <p style={{ margin: "10px 0 0", fontSize: "1rem" }}>
+                    CGPA: <b className="accent">6.74</b>
+                  </p>
+                </div>
+                <div className="card">
+                  <small>Built so far</small>
+                  <div className="big">2</div>
+                  <small>Full-stack projects</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <h3 className="text-2xl text-green-400 mt-5">
-          AI & ML Student | Web Developer
-        </h3>
+        <section id="skills">
+          <div className="wrap">
+            <p className="label">02 / Skills</p>
+            <h2>Technical skills.</h2>
+            <div className="skills">
+              {skills.map((s) => (
+                <div className="card" key={s.title}>
+                  <h3>{s.title}</h3>
+                  <div className="pills">
+                    {s.items.map((i) => <span className="pill" key={i}>{i}</span>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <p className="text-gray-400 mt-6">
-          Passionate about technology and building modern websites.
-        </p>
+        <section id="projects">
+          <div className="wrap">
+            <p className="label">03 / Projects</p>
+            <h2>Projects I have worked on.</h2>
+            <div className="projects">
+              {projects.map((p) => (
+                <article className="card proj" key={p.title}>
+                  <div className="tag">{p.tag}</div>
+                  <h3>{p.title}</h3>
+                  <ul>{p.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+                  <div className="pills">
+                    {p.tech.map((t) => <span className="pill" key={t}>{t}</span>)}
+                  </div>
+                  <a className="go" href={p.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <a href="#contact"
-          className="inline-block bg-green-500 text-black px-6 py-3 mt-8 rounded-lg">
-          Contact Me
-        </a>
-      </section>
+        <section id="certifications">
+          <div className="wrap">
+            <p className="label">04 / Certifications</p>
+            <h2>Certifications & achievements.</h2>
+            {certs.map(([org, name]) => (
+              <div className="card cert" key={name}><b>{org}</b> {name}</div>
+            ))}
+          </div>
+        </section>
 
-      {/* About */}
-      <section id="about" className="text-center py-20 px-5">
-        <h2 className="text-3xl font-bold mb-6">
-          About Me
-        </h2>
+        <section id="contact" className="last">
+          <div className="wrap">
+            <p className="label">05 / Contact</p>
+            <h2>Let’s connect.</h2>
+            <p className="muted contact-text">
+              I’m interested in Software Development Engineer internships. Feel free to reach out.
+            </p>
+            <div className="btns">
+              <a className="btn solid" href={links.email} target="_blank" rel="noopener noreferrer">Email Me</a>
+              <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a className="btn" href={links.resume} download>Resume</a>
+            </div>
+          </div>
+        </section>
+      </main>
 
-        <p className="text-gray-400 max-w-xl mx-auto">
-          I am an Artificial Intelligence and Machine Learning
-          student interested in web development, programming
-          and innovative technologies.
-        </p>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="text-center py-20">
-        <h2 className="text-3xl font-bold mb-8">
-          My Skills
-        </h2>
-
-        <div className="flex flex-wrap justify-center gap-4">
-          {["Python", "React", "Next.js", "TypeScript",
-            "Tailwind CSS", "SQL", "Machine Learning"].map(skill => (
-            <span key={skill}
-              className="border border-green-400 text-green-400 px-6 py-3 rounded-lg">
-              {skill}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="text-center py-20">
-        <h2 className="text-3xl font-bold mb-6">
-          Contact Me
-        </h2>
-
-        <p className="text-gray-400">
-          Let's connect and work together!
-        </p>
-
-        <a href="mailto:your-email@gmail.com"
-          className="text-green-400 underline mt-5 inline-block">
-          Email Me
-        </a>
-      </section>
-
-      <footer className="text-center py-6 text-gray-500">
-        © 2026 Harshitha. All Rights Reserved.
-      </footer>
-
-    </main>
+      <footer>© 2026 Harshitha Perumalla</footer>
+    </>
   );
 }
