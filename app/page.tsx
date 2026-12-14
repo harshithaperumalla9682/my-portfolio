@@ -23,6 +23,20 @@ const projects = [
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Multer"],
     github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+    demo: "",
+  },
+  {
+    tag: "Machine Learning",
+    title: "House Price Prediction System",
+    bullets: [
+      "Built an end-to-end ML app that predicts house prices from size, rooms, offers, brick type and neighborhood, using Python, Pandas and Scikit-learn.",
+      "Trained and compared 7 regression models with 5-fold cross-validation. Ridge Regression performed best with an R² of 0.81 and an average error of about $8,900.",
+      "Created a preprocessing pipeline for missing values, feature scaling and one-hot encoding, and saved the trained models for reuse.",
+      "Developed a responsive Flask web app with a model selector and deployed it on Vercel.",
+    ],
+    tech: ["Python", "Pandas", "Scikit-learn", "Flask", "Matplotlib", "Vercel"],
+    github: "https://github.com/harshithaperumalla9682/house-price-prediction",
+    demo: "https://house-price-prediction-ruddy-tau.vercel.app",
   },
   {
     tag: "Frontend",
@@ -35,6 +49,7 @@ const projects = [
     ],
     tech: ["React.js", "Vite", "REST APIs", "CSS3"],
     github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+    demo: "",
   },
 ];
 
@@ -111,8 +126,8 @@ export default function Home() {
                 </div>
                 <div className="card">
                   <small>Built so far</small>
-                  <div className="big">2</div>
-                  <small>Full-stack projects</small>
+                  <div className="big">3</div>
+                  <small>Projects</small>
                 </div>
               </div>
             </div>
@@ -149,7 +164,12 @@ export default function Home() {
                   <div className="pills">
                     {p.tech.map((t) => <span className="pill" key={t}>{t}</span>)}
                   </div>
-                  <a className="go" href={p.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                  <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
+                    <a className="go" href={p.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                    {p.demo && (
+                      <a className="go" href={p.demo} target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
