@@ -39,6 +39,19 @@ const projects = [
     demo: "https://house-price-prediction-ruddy-tau.vercel.app",
   },
   {
+    tag: "Data Analysis",
+    title: "Student Data Analysis Dashboard",
+    bullets: [
+      "Analysed a dataset of 395 students with Python and Pandas: cleaned the data, checked for missing values and calculated averages and maximums.",
+      "Used correlation analysis to find that past failures, absences and the goal of higher education are strongly linked to passing. The overall pass rate was 67.1%.",
+      "Created charts with Matplotlib, including pass rates by study time, past failures and absences.",
+      "Built an interactive Streamlit dashboard with filters, live summary metrics and a downloadable data table.",
+    ],
+    tech: ["Python", "Pandas", "Matplotlib", "Streamlit"],
+    github: "https://github.com/harshithaperumalla9682/student-data-analysis",
+    demo: "",
+  },
+  {
     tag: "Frontend",
     title: "YouTube Clone",
     bullets: [
@@ -126,7 +139,7 @@ export default function Home() {
                 </div>
                 <div className="card">
                   <small>Built so far</small>
-                  <div className="big">3</div>
+                  <div className="big">4</div>
                   <small>Projects</small>
                 </div>
               </div>
