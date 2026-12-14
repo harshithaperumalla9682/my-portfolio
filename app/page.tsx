@@ -22,7 +22,7 @@ const projects = [
       "Designed a responsive interface for desktop and mobile.",
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Multer"],
-    github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+    github: "https://github.com/harshithaperumalla9682/food-blog",
     demo: "",
   },
   {
@@ -48,7 +48,7 @@ const projects = [
       "Responsive on desktop, tablet and mobile, with fast builds and HMR from Vite.",
     ],
     tech: ["React.js", "Vite", "REST APIs", "CSS3"],
-    github: "https://github.com/harshithaperumalla9682", // TODO: replace with this project's repo link
+    github: "https://github.com/harshithaperumalla9682/you-tube-clone",
     demo: "",
   },
 ];
